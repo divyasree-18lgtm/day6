@@ -1,0 +1,248 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+:root {
+  color-scheme: dark;
+  font-family: "DM Sans", sans-serif;
+  color: #f5f6fa;
+  background: #101522;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --muted: #9ba4b8;
+  --accent: #9b8cff;
+  --panel: #191f2e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(91 74 180 / 18%), transparent 48%),
+    #101522;
+}
+
+button {
+  font: inherit;
+}
+
+.game {
+  width: min(100%, 560px);
+  text-align: center;
+}
+
+.game-header {
+  margin-bottom: 32px;
+}
+
+.eyebrow,
+.round-label {
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+.score {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  letter-spacing: -0.07em;
+  line-height: 1.1;
+}
+
+.title-accent {
+  color: var(--accent);
+}
+
+.intro {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+.scoreboard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 24px;
+}
+
+.score-card {
+  display: grid;
+  gap: 4px;
+}
+
+.score-label {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.score {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.score-divider {
+  color: #596176;
+  font-size: 1.5rem;
+}
+
+.round {
+  min-height: 222px;
+  padding: 22px 18px 18px;
+  border: 1px solid #2a3142;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #1c2232, var(--panel));
+  box-shadow: 0 20px 60px rgb(0 0 0 / 18%);
+}
+
+.round-label {
+  margin: 0 0 7px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.round-detail {
+  min-height: 24px;
+  margin: 6px 0 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.moves {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.move-placeholder,
+.move-emoji {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border: 1px solid #353d51;
+  border-radius: 15px;
+  background: #22293a;
+  font-size: 1.7rem;
+}
+
+.move-placeholder {
+  color: #6d7690;
+}
+
+.versus {
+  color: #7d879e;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0 16px;
+}
+
+.choice {
+  display: grid;
+  min-height: 112px;
+  place-content: center;
+  gap: 8px;
+  border: 1px solid #30384b;
+  border-radius: 17px;
+  background: #191f2e;
+  color: #e8eaf1;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.choice:hover:not(:disabled) {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  background: #22283a;
+}
+
+.choice:focus-visible,
+.reset-button:focus-visible {
+  outline: 3px solid #c0b7ff;
+  outline-offset: 3px;
+}
+
+.choice:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.choice-icon {
+  font-size: 2rem;
+}
+
+.choice span:last-child {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.reset-button {
+  padding: 9px 16px;
+  border: 1px solid #394157;
+  border-radius: 999px;
+  background: transparent;
+  color: #c3cada;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.reset-button:hover {
+  border-color: var(--accent);
+  color: #fff;
+}
+
+footer {
+  margin-top: 24px;
+  color: #687187;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 420px) {
+  .choices {
+    gap: 8px;
+  }
+
+  .choice {
+    min-height: 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

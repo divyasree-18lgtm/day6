@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101522">
+  <title>Rock Paper Scissors</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="game">
+    <header class="game-header">
+      <p class="eyebrow">A classic game</p>
+      <h1>Rock <span class="title-accent">Paper</span> Scissors</h1>
+      <p class="intro">Make your move. First to five wins the match.</p>
+    </header>
+
+    <section class="scoreboard" aria-label="Score">
+      <div class="score-card">
+        <span class="score-label">You</span>
+        <span class="score" id="player-score" aria-live="polite">0</span>
+      </div>
+      <div class="score-divider" aria-hidden="true">:</div>
+      <div class="score-card">
+        <span class="score-label">Computer</span>
+        <span class="score" id="computer-score" aria-live="polite">0</span>
+      </div>
+    </section>
+
+    <section class="round" aria-live="polite" aria-atomic="true">
+      <p class="round-label" id="round-label">READY?</p>
+      <h2 id="result">Choose your move</h2>
+      <p class="round-detail" id="round-detail">The first to score 5 points wins.</p>
+      <div class="moves" id="moves" aria-label="Round moves">
+        <span class="move-placeholder">?</span>
+        <span class="versus">VS</span>
+        <span class="move-placeholder">?</span>
+      </div>
+    </section>
+
+    <section class="choices" aria-label="Choose your move">
+      <button class="choice" type="button" data-choice="rock" aria-label="Choose rock">
+        <span class="choice-icon" aria-hidden="true">✊</span>
+        <span>Rock</span>
+      </button>
+      <button class="choice" type="button" data-choice="paper" aria-label="Choose paper">
+        <span class="choice-icon" aria-hidden="true">✋</span>
+        <span>Paper</span>
+      </button>
+      <button class="choice" type="button" data-choice="scissors" aria-label="Choose scissors">
+        <span class="choice-icon" aria-hidden="true">✌️</span>
+        <span>Scissors</span>
+      </button>
+    </section>
+
+    <button class="reset-button" id="reset" type="button">Reset game</button>
+    <footer>Choose wisely. Have fun.</footer>
+  </main>
+</body>
+</html>
